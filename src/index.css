@@ -1,0 +1,326 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* LP-genetic Brand Colors */
+    --lp-green: 145 63% 42%;
+    --lp-green-light: 145 63% 52%;
+    --lp-green-dark: 145 63% 32%;
+    
+    /* Light mode */
+    --background: 0 0% 98%;
+    --foreground: 220 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    --primary: 145 63% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 20% 20%;
+
+    --muted: 220 14% 95%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 145 45% 94%;
+    --accent-foreground: 145 63% 30%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 145 63% 42%;
+
+    --radius: 0.75rem;
+
+    /* Status colors */
+    --status-warehouse: 200 80% 50%;
+    --status-production: 45 93% 47%;
+    --status-final: 145 63% 42%;
+    --status-delivery: 270 70% 55%;
+    --status-history: 220 10% 60%;
+
+    /* Sidebar */
+    --sidebar-background: 220 20% 97%;
+    --sidebar-foreground: 220 20% 20%;
+    --sidebar-primary: 145 63% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 145 45% 94%;
+    --sidebar-accent-foreground: 145 63% 30%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 145 63% 42%;
+  }
+
+  .dark {
+    --background: 220 25% 6%;
+    --foreground: 210 20% 95%;
+
+    --card: 220 25% 9%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 220 25% 9%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 145 63% 45%;
+    --primary-foreground: 220 25% 6%;
+
+    --secondary: 220 20% 14%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 220 20% 14%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 145 40% 15%;
+    --accent-foreground: 145 63% 55%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 18%;
+    --input: 220 20% 18%;
+    --ring: 145 63% 45%;
+
+    /* Status colors dark */
+    --status-warehouse: 200 70% 55%;
+    --status-production: 45 85% 55%;
+    --status-final: 145 63% 50%;
+    --status-delivery: 270 60% 60%;
+    --status-history: 220 10% 50%;
+
+    /* Sidebar dark */
+    --sidebar-background: 220 25% 8%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 145 63% 45%;
+    --sidebar-primary-foreground: 220 25% 6%;
+    --sidebar-accent: 145 40% 15%;
+    --sidebar-accent-foreground: 145 63% 55%;
+    --sidebar-border: 220 20% 18%;
+    --sidebar-ring: 145 63% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  code, pre {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50 shadow-lg;
+  }
+
+  .nav-box {
+    @apply relative overflow-hidden rounded-xl p-4 transition-all duration-300 cursor-pointer;
+    @apply bg-card border border-border hover:border-primary/50;
+    @apply hover:shadow-lg hover:shadow-primary/10 hover:-translate-y-0.5;
+  }
+
+  .nav-box.active {
+    @apply border-primary bg-accent shadow-lg shadow-primary/20;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+
+  .status-warehouse {
+    @apply bg-[hsl(var(--status-warehouse)/0.15)] text-[hsl(var(--status-warehouse))];
+  }
+
+  .status-production {
+    @apply bg-[hsl(var(--status-production)/0.15)] text-[hsl(var(--status-production))];
+  }
+
+  .status-final {
+    @apply bg-[hsl(var(--status-final)/0.15)] text-[hsl(var(--status-final))];
+  }
+
+  .status-delivery {
+    @apply bg-[hsl(var(--status-delivery)/0.15)] text-[hsl(var(--status-delivery))];
+  }
+
+  .status-history {
+    @apply bg-[hsl(var(--status-history)/0.15)] text-[hsl(var(--status-history))];
+  }
+
+  .shipment-card {
+    @apply glass-card rounded-xl p-4 transition-all duration-300;
+    @apply hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5;
+  }
+
+  .timeline-step {
+    @apply relative flex flex-col items-center;
+  }
+
+  .timeline-step::after {
+    content: '';
+    @apply absolute top-5 left-full w-full h-0.5 bg-border;
+  }
+
+  .timeline-step:last-child::after {
+    @apply hidden;
+  }
+
+  .timeline-dot {
+    @apply w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300;
+    @apply border-2 border-border bg-card;
+  }
+
+  .timeline-dot.active {
+    @apply border-primary bg-primary text-primary-foreground scale-110;
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.4);
+  }
+
+  .timeline-dot.completed {
+    @apply border-primary/50 bg-primary/20 text-primary;
+  }
+
+  .timeline-dot.pending {
+    @apply border-muted bg-muted/50 text-muted-foreground;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-input bg-background px-4 py-2.5;
+    @apply text-foreground placeholder:text-muted-foreground;
+    @apply focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent;
+    @apply transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg;
+    @apply bg-primary text-primary-foreground font-medium;
+    @apply px-4 py-2.5 transition-all duration-200;
+    @apply hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25;
+    @apply focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg;
+    @apply bg-secondary text-secondary-foreground font-medium;
+    @apply px-4 py-2.5 transition-all duration-200;
+    @apply hover:bg-secondary/80;
+    @apply focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg;
+    @apply text-foreground font-medium;
+    @apply px-4 py-2.5 transition-all duration-200;
+    @apply hover:bg-accent;
+    @apply focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2;
+  }
+
+  .loader {
+    @apply w-6 h-6 border-2 border-primary/30 border-t-primary rounded-full animate-spin;
+  }
+
+  .page-loader {
+    @apply fixed inset-0 flex items-center justify-center bg-background/80 backdrop-blur-sm z-50;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out forwards;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  .animate-truck {
+    animation: truckMove 1.5s ease-in-out infinite;
+  }
+
+  .animate-box-open {
+    animation: boxOpen 0.6s ease-out forwards;
+  }
+
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  .stagger-5 { animation-delay: 0.5s; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 10px hsl(var(--primary) / 0.3); }
+  50% { box-shadow: 0 0 25px hsl(var(--primary) / 0.6); }
+}
+
+@keyframes truckMove {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+
+@keyframes boxOpen {
+  0% { transform: scaleY(1); }
+  50% { transform: scaleY(1.1); }
+  100% { transform: scaleY(1); }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted/50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/30 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/50;
+}
